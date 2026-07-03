@@ -1,0 +1,158 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ================================================================
+   DESIGN TOKENS — C-SNP Lifecycle Management Platform
+   Minimalist house style · Teal accent (~175° OKLCH) · Inter sans
+   All role tokens use space-separated RGB channels so Tailwind
+   `/opacity` modifiers work (e.g. bg-surface/60).
+   ================================================================ */
+
+@layer base {
+  /* ---------- Light theme (default) ---------- */
+  :root {
+    --color-background:       255 255 255;       /* #ffffff */
+    --color-surface:          255 255 255;       /* #ffffff */
+    --color-surface-raised:   248 250 251;       /* neutral-50 #f8fafb */
+    --color-foreground:       17 24 39;          /* ~#111827 */
+    --color-foreground-muted: 107 122 134;       /* ~neutral-500 #6e7a86 */
+    --color-border:           228 232 236;       /* neutral-200 #e4e8ec */
+    --color-ring:             1 158 138;         /* primary-600 #019e8a */
+  }
+
+  /* ---------- Dark theme ---------- */
+  .dark {
+    --color-background:       11 14 17;          /* neutral-950 #0b0e11 */
+    --color-surface:          20 23 27;          /* ~#141417 */
+    --color-surface-raised:   53 61 68;          /* neutral-900 #353d44 */
+    --color-foreground:       241 244 246;       /* neutral-100 #f1f4f6 */
+    --color-foreground-muted: 155 165 175;       /* neutral-400 #9ba5af */
+    --color-border:           61 70 78;          /* neutral-800 #3d464e */
+    --color-ring:             30 224 193;        /* primary-400 #1ee0c1 */
+  }
+
+  /* ---------- Base HTML / body ---------- */
+  html {
+    @apply scroll-smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans text-base leading-relaxed;
+  }
+
+  /* ---------- Typography ---------- */
+  h1 {
+    @apply text-4xl font-semibold tracking-tight;
+  }
+  h2 {
+    @apply text-3xl font-semibold tracking-tight;
+  }
+  h3 {
+    @apply text-2xl font-medium;
+  }
+  h4 {
+    @apply text-xl font-medium;
+  }
+
+  /* ---------- Form controls — focus rings ---------- */
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* ---------- Links ---------- */
+  a {
+    @apply text-primary-600 dark:text-primary-400 hover:underline;
+  }
+
+  /* ---------- Selection ---------- */
+  ::selection {
+    @apply bg-primary-500/20 text-foreground;
+  }
+
+  /* ---------- Reduced motion ---------- */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* ============================================================
+     BUTTON — base + variants
+     Primary = solid accent (single main action per view).
+     Everything else is neutral/ghost.
+     ============================================================ */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2
+           rounded-md px-4 py-2 text-sm font-medium
+           transition-colors duration-fast
+           focus-visible:outline-none focus-visible:ring-2
+           focus-visible:ring-ring focus-visible:ring-offset-2
+           focus-visible:ring-offset-background
+           disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-primary-600 text-white hover:bg-primary-700
+           dark:bg-primary-500 dark:hover:bg-primary-600;
+  }
+
+  .btn-secondary {
+    @apply btn border border-border text-foreground
+           hover:bg-surface-raised;
+  }
+
+  .btn-ghost {
+    @apply btn text-foreground hover:bg-surface-raised;
+  }
+
+  .btn-danger {
+    @apply btn bg-error-600 text-white hover:bg-error-700
+           dark:bg-error-500 dark:hover:bg-error-600;
+  }
+
+  /* ============================================================
+     CARD — hairline border, flat, generous padding
+     ============================================================ */
+  .card {
+    @apply border border-border rounded-lg bg-surface p-6;
+  }
+
+  /* ============================================================
+     ALERT variants — small tonal badges, desaturated
+     ============================================================ */
+  .alert-success {
+    @apply rounded-md border border-success-200 bg-success-50
+           px-4 py-3 text-sm text-success-700
+           dark:border-success-800 dark:bg-success-900/30 dark:text-success-300;
+  }
+
+  .alert-warning {
+    @apply rounded-md border border-warning-200 bg-warning-50
+           px-4 py-3 text-sm text-warning-700
+           dark:border-warning-800 dark:bg-warning-900/30 dark:text-warning-300;
+  }
+
+  .alert-error {
+    @apply rounded-md border border-error-200 bg-error-50
+           px-4 py-3 text-sm text-error-700
+           dark:border-error-800 dark:bg-error-900/30 dark:text-error-300;
+  }
+
+  .alert-info {
+    @apply rounded-md border border-info-200 bg-info-50
+           px-4 py-3 text-sm text-info-700
+           dark:border-info-800 dark:bg-info-900/30 dark:text-info-300;
+  }
+}

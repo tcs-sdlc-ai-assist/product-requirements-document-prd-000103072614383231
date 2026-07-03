@@ -1,0 +1,24 @@
+{
+  "name": "csnp-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "build": "echo 'No build step required for plain JS backend'",
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "express": "^4.18",
+    "mongoose": "^8.0",
+    "jsonwebtoken": "^9.0",
+    "bcryptjs": "^2.4",
+    "helmet": "^7.1",
+    "cors": "^2.8",
+    "dotenv": "^16.3",
+    "joi": "^17.11",
+    "winston": "^3.11",
+    "morgan": "^1.10",
+    "express-rate-limit": "^7.1"
+  }
+}
